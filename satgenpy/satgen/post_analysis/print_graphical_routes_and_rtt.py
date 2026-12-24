@@ -27,6 +27,8 @@ from satgen.tles import *
 import exputil
 import cartopy
 import cartopy.crs as ccrs
+import matplotlib #####################################################################################################
+matplotlib.use('Agg') #################################################################################################
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
@@ -361,3 +363,4 @@ def print_graphical_routes_and_rtt(
 
                 # Save final PDF figure
                 f.savefig(pdf_filename, bbox_inches='tight')
+                plt.close(f) #########################################################################################################

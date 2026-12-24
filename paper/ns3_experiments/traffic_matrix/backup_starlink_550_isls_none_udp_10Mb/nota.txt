@@ -1,0 +1,10 @@
+Nota: Durante el postprocesado de la simulación UDP en modo ISLS_NONE, el script de generación de gráficas falló porque el flujo UDP principal (burst 0) no recibió ningún paquete, generando ficheros de llegada vacíos. La solución consistió en analizar un flujo que sí tenía paquetes recibidos (burst 1), permitiendo generar las gráficas correctamente y confirmando que el problema estaba en la conectividad del escenario y no en la configuración de la simulación.
+Para ello en el script del step 3 se ha cambiado :
+"0 " + str(1 * 1000 * 1000 * 1000)
+
+por:
+"1 " + str(1 * 1000 * 1000 * 1000)
+
+
+
+udp con isls_plus_grid, los plots y data están con burst 0 y esto con burst1 ( en isls_plus_grid sale este mismo error con burst 1) 

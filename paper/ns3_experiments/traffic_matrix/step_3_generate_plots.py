@@ -65,7 +65,7 @@ def plot_pair_path_max_utilization(path_networkx_data, run_name, src_node_id, ds
     )
     with open(data_filename_at_100ms, "w+") as f_out:
         path_idx = -1
-        for t in range(0, 200 * 1000 * 1000 * 1000, 100 * 1000 * 1000):
+	for t in range(0, 300 * 1000 * 1000 * 1000, 1000 * 1000 * 1000):  # range(t_inicio, t_final, paso)
 
             # If the next path takes over
             if path_idx != len(paths) - 1 and paths[path_idx + 1][0] == t:

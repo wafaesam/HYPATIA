@@ -28,7 +28,8 @@ local_shell = exputil.LocalShell()
 local_shell.perfect_exec("rm -rf runs/*/logs_ns3")
 
 # Get workload identifier from argument
-num_machines = 4
+#num_machines = 4
+num_machines = 1
 args = sys.argv[1:]
 if len(args) != 1 or int(args[0]) < 0 or int(args[0]) >= num_machines:
     raise ValueError("Need to have have first argument in range [0, %d) to pick workload" % num_machines)
